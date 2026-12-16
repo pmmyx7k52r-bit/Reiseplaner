@@ -473,8 +473,14 @@ function callApi(payload) {
     body: JSON.stringify(payload)
   })
   .then(function(r) {
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
+    return r.text().then(function(txt) {
+      if (!r.ok) {
+        var snippet = (txt || '').replace(/\s+/g, ' ').substring(0, 160);
+        throw new Error('HTTP ' + r.status + ' vom Worker' + (snippet ? ' \u2013 ' + snippet : ''));
+      }
+      try { return JSON.parse(txt); }
+      catch(e) { throw new Error('Worker lieferte kein JSON: ' + txt.substring(0, 120)); }
+    });
   })
   .then(function(data) {
     // Extract text from response, handling tool_use / web_search blocks
