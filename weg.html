@@ -196,6 +196,12 @@
   .spot-route { color: var(--moss); font-weight: 600; text-decoration: none; margin-left: auto; }
   .geo-note { font-size: 0.7rem; color: var(--slate); margin-top: 0.5rem; line-height: 1.45; }
 
+  /* ZUGANGSCODE */
+  .access-box { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--cream); }
+  .access-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+  .access-row input { flex: 1; min-width: 160px; }
+  .access-status { font-size: 0.7rem; color: var(--slate); margin-top: 0.4rem; }
+
   /* ERROR / INFO */
   .error-box {
     background: #fff5f5; border: 1px solid #fca5a5;
@@ -352,6 +358,15 @@
     </button>
     <div class="geo-note">Nutzt die Kategorien von oben. Entfernungen sind Luftlinie ab deinem aktuellen Standort.</div>
 
+    <div class="access-box">
+      <label>Zugangscode</label>
+      <div class="access-row" style="margin-top:0.35rem">
+        <input type="password" id="inp-secret" placeholder="Code eingeben" autocomplete="off" />
+        <button class="btn-sm gold" type="button" onclick="saveSecret()">Speichern</button>
+      </div>
+      <div class="access-status" id="secret-status"></div>
+    </div>
+
     <div id="error-box"></div>
   </div>
 
@@ -467,9 +482,14 @@ document.getElementById('filter-row').addEventListener('click', function(e) {
    blocks instead of plain text. We extract text from all block types.
    ================================================================= */
 function callApi(payload) {
+  // Worker v2.34 akzeptiert nur eine User-Nachricht ohne system-Feld
+  if (payload.system) {
+    payload.messages = [{ role: 'user', content: payload.system + '\n\n' + payload.messages[0].content }];
+    delete payload.system;
+  }
   return fetch(WORKER, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: { 'Content-Type': 'application/json', 'X-App-Secret': getSecret() },
     body: JSON.stringify(payload)
   })
   .then(function(r) {
@@ -570,7 +590,7 @@ function startSearch() {
     '{"destination":"Offizieller Ortsname","region":"Region/Land","border_note":"Leer oder z.B. Auch Spots aus Bulgarien (Grenzn\u00e4he)","spots":[{"id":"s1","name":"Name","country":"Rum\u00e4nien","type":"wandern","description":"Text","distanz_km":12,"fahrzeit_min":18,"besonderheit":"Highlight","tipp":"Tipp"}]}';
 
   callApi({
-    model: 'claude-haiku-4-5-20251001',
+    model: 'claude-haiku-5-5',
     max_tokens: 4000,
     system: system,
     messages: [{ role: 'user', content: prompt }]
@@ -721,7 +741,7 @@ function startNearby() {
       '{"spots":[{"id":"s1","name":"Name","country":"Land","type":"wandern","description":"Text","lat":45.4,"lng":25.5,"besonderheit":"Highlight","tipp":"Tipp"}]}';
 
     return callApi({
-      model: 'claude-haiku-4-5-20251001',
+      model: 'claude-haiku-5-5',
       max_tokens: 4000,
       system: system,
       messages: [{ role: 'user', content: prompt }]
@@ -1115,6 +1135,27 @@ function updateBadges() {
 }
 
 /* =================================================================
+   ZUGANGSCODE (nur lokal im Browser gespeichert)
+   ================================================================= */
+function getSecret() {
+  return localStorage.getItem('fw_secret') || '';
+}
+
+function saveSecret() {
+  var v = document.getElementById('inp-secret').value.trim();
+  if (!v) { showError('Bitte einen Zugangscode eingeben.'); return; }
+  localStorage.setItem('fw_secret', v);
+  document.getElementById('inp-secret').value = '';
+  showError('');
+  updateSecretStatus();
+}
+
+function updateSecretStatus() {
+  document.getElementById('secret-status').textContent =
+    getSecret() ? 'Zugangscode ist auf diesem Gerät gespeichert.' : 'Noch kein Zugangscode gespeichert.';
+}
+
+/* =================================================================
    HELPERS
    ================================================================= */
 function normDest(d) { return (d || '').toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9]/g,''); }
@@ -1132,6 +1173,7 @@ document.addEventListener('keydown', function(e) {
 });
 
 updateBadges();
+updateSecretStatus();
 </script>
 </body>
 </html>
