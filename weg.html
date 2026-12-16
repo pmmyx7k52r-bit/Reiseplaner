@@ -8,282 +8,177 @@
   @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
 
   :root {
-    --ink:    #1a1510;
-    --paper:  #f5f0e8;
-    --cream:  #ede8dc;
-    --gold:   #c9a84c;
-    --rust:   #b85c38;
-    --moss:   #4a6741;
-    --slate:  #5a6672;
-    --uap:    #7b3fa0;
-    --lost:   #8b4513;
-    --red:    #c0392b;
-    --shadow: rgba(26,21,16,0.13);
+    --ink: #1a1510; --paper: #f5f0e8; --cream: #ede8dc; --gold: #c9a84c;
+    --rust: #b85c38; --moss: #4a6741; --slate: #5a6672; --uap: #7b3fa0;
+    --lost: #8b4513; --red: #c0392b; --shadow: rgba(26,21,16,0.13);
   }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
-
   body {
-    font-family: 'DM Sans', sans-serif;
-    background: var(--paper);
-    color: var(--ink);
-    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif; background: var(--paper); color: var(--ink); min-height: 100vh;
     background-image:
       radial-gradient(ellipse at 20% 50%, rgba(201,168,76,0.07) 0%, transparent 50%),
       radial-gradient(ellipse at 80% 20%, rgba(74,103,65,0.05) 0%, transparent 40%);
   }
 
-  header {
-    padding: 1.25rem 1.25rem 0;
-    border-bottom: 1px solid rgba(201,168,76,0.3);
-  }
-  .logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.8rem;
-    font-style: italic;
-    letter-spacing: -0.02em;
-    margin-bottom: 0.9rem;
-  }
+  header { padding: 1.25rem 1.25rem 0; border-bottom: 1px solid rgba(201,168,76,0.3); }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-style: italic; letter-spacing: -0.02em; margin-bottom: 0.9rem; }
   .logo span { color: var(--gold); }
-
-  .tabs { display: flex; gap: 0; margin-bottom: -1px; }
+  .tabs { display: flex; margin-bottom: -1px; }
   .tab {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    padding: 0.5rem 1rem;
-    border: 1px solid transparent;
-    border-bottom: none;
-    border-radius: 8px 8px 0 0;
-    cursor: pointer;
-    color: var(--slate);
-    background: transparent;
-    transition: all 0.15s;
-    -webkit-appearance: none;
-    -webkit-tap-highlight-color: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em;
+    text-transform: uppercase; padding: 0.5rem 1rem; border: 1px solid transparent; border-bottom: none;
+    border-radius: 8px 8px 0 0; cursor: pointer; color: var(--slate); background: transparent;
+    -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
   }
   .tab.active { background: var(--paper); border-color: rgba(201,168,76,0.3); color: var(--ink); font-weight: 600; }
-  .tab .bdg {
-    display: inline-block;
-    background: var(--gold); color: white;
-    font-size: 0.6rem; font-weight: 700;
-    padding: 0.08rem 0.35rem; border-radius: 9px;
-    margin-left: 0.3rem; vertical-align: middle;
+  .bdg {
+    display: inline-block; background: var(--gold); color: white; font-size: 0.6rem; font-weight: 700;
+    padding: 0.08rem 0.35rem; border-radius: 9px; margin-left: 0.3rem; vertical-align: middle;
   }
 
   .page { display: none; padding: 1.25rem 1rem 4rem; max-width: 720px; margin: 0 auto; }
   .page.active { display: block; }
 
-  /* SEARCH CARD */
   .search-card {
-    background: white;
-    border: 1px solid rgba(201,168,76,0.25);
-    border-radius: 14px;
-    padding: 1.35rem;
-    box-shadow: 0 3px 24px var(--shadow);
-    margin-bottom: 1.25rem;
+    background: white; border: 1px solid rgba(201,168,76,0.25); border-radius: 14px;
+    padding: 1.35rem; box-shadow: 0 3px 24px var(--shadow); margin-bottom: 1.25rem;
   }
   .search-card h2 { font-family: 'Playfair Display', serif; font-size: 1.15rem; margin-bottom: 1.1rem; }
-
   .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin-bottom: 0.9rem; }
   @media (max-width: 440px) { .field-row { grid-template-columns: 1fr; } }
   .field { display: flex; flex-direction: column; gap: 0.3rem; }
-
   label { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
-
-  input[type="text"] {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 1rem;
-    padding: 0.55rem 0.8rem;
-    border: 1.5px solid var(--cream);
-    border-radius: 9px;
-    background: var(--paper);
-    color: var(--ink);
-    outline: none;
-    -webkit-appearance: none;
-    transition: border-color 0.18s;
+  input[type="text"], input[type="password"] {
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; padding: 0.55rem 0.8rem;
+    border: 1.5px solid var(--cream); border-radius: 9px; background: var(--paper); color: var(--ink);
+    outline: none; -webkit-appearance: none; width: 100%;
   }
-  input[type="text"]:focus { border-color: var(--gold); background: white; }
+  input:focus { border-color: var(--gold); background: white; }
 
-  /* DESTINATION CONFIRM BOX */
-  .dest-confirm {
-    display: none;
-    background: rgba(201,168,76,0.08);
-    border: 1px solid rgba(201,168,76,0.3);
-    border-radius: 9px;
-    padding: 0.65rem 0.9rem;
-    font-size: 0.82rem;
-    color: var(--ink);
-    margin-bottom: 0.9rem;
-    line-height: 1.45;
-  }
-  .dest-confirm strong { color: var(--gold); }
-
-  /* FILTER CHIPS */
   .filter-row { display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 1.1rem; }
   .chip {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.78rem; font-weight: 500;
-    padding: 0.32rem 0.7rem;
-    border-radius: 20px;
-    border: 1.5px solid var(--cream);
-    background: var(--paper); color: var(--slate);
-    cursor: pointer;
-    transition: all 0.15s;
-    user-select: none; -webkit-user-select: none;
-    -webkit-tap-highlight-color: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.78rem; font-weight: 500; padding: 0.32rem 0.7rem;
+    border-radius: 20px; border: 1.5px solid var(--cream); background: var(--paper); color: var(--slate);
+    cursor: pointer; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
     -webkit-appearance: none;
   }
-  .chip.on              { background: var(--gold);  border-color: var(--gold);  color: white; }
-  .chip.on.c-hike       { background: var(--moss);  border-color: var(--moss);  }
-  .chip.on.c-lost       { background: var(--lost);  border-color: var(--lost);  }
-  .chip.on.c-uap        { background: var(--uap);   border-color: var(--uap);   }
-  .chip.on.c-natur      { background: #2d8a5e;      border-color: #2d8a5e;      }
+  .chip.on { background: var(--gold); border-color: var(--gold); color: white; }
+  .chip.on.c-hike  { background: var(--moss); border-color: var(--moss); }
+  .chip.on.c-lost  { background: var(--lost); border-color: var(--lost); }
+  .chip.on.c-uap   { background: var(--uap);  border-color: var(--uap); }
+  .chip.on.c-natur { background: #2d8a5e;     border-color: #2d8a5e; }
+  .chip.rad.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 
-  /* BUTTONS */
   .btn-primary {
-    width: 100%; font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem; font-weight: 500;
-    padding: 0.75rem; border: none; border-radius: 11px;
-    background: var(--ink); color: var(--paper);
-    cursor: pointer; letter-spacing: 0.03em;
-    transition: background 0.18s, color 0.18s;
-    -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
+    width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    padding: 0.75rem; border: none; border-radius: 11px; background: var(--ink); color: var(--paper);
+    cursor: pointer; letter-spacing: 0.03em; -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
   }
-  .btn-primary:hover  { background: var(--gold); color: var(--ink); }
-  .btn-primary:active { opacity: 0.8; }
+  .btn-primary:hover { background: var(--gold); color: var(--ink); }
   .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
+  .btn-geo {
+    width: 100%; font-family: 'DM Sans', sans-serif; font-size: 0.95rem; font-weight: 500;
+    padding: 0.75rem; border-radius: 11px; border: none; background: var(--gold); color: white;
+    cursor: pointer; letter-spacing: 0.03em; -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
+  }
+  .btn-geo:disabled { opacity: 0.4; cursor: not-allowed; }
 
   .btn-sm {
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.73rem; font-weight: 500;
-    padding: 0.32rem 0.75rem;
-    border-radius: 7px; border: 1.5px solid var(--cream);
-    background: white; color: var(--slate);
-    cursor: pointer; transition: all 0.15s;
-    -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
+    font-family: 'DM Sans', sans-serif; font-size: 0.73rem; font-weight: 500; padding: 0.32rem 0.75rem;
+    border-radius: 7px; border: 1.5px solid var(--cream); background: white; color: var(--slate);
+    cursor: pointer; -webkit-appearance: none; -webkit-tap-highlight-color: transparent; white-space: nowrap;
   }
-  .btn-sm.gold  { border-color: var(--gold); color: var(--gold); }
-  .btn-sm.gold:hover, .btn-sm.gold.on { background: var(--gold); color: white; border-color: var(--gold); }
-  .btn-sm.moss  { border-color: var(--moss); color: var(--moss); }
-  .btn-sm.moss:hover, .btn-sm.moss.on { background: var(--moss); color: white; border-color: var(--moss); }
-  .btn-sm.red   { border-color: var(--red);  color: var(--red);  }
-  .btn-sm.red:hover  { background: var(--red);  color: white; border-color: var(--red);  }
-  .btn-sm.rust  { border-color: var(--rust); color: var(--rust); }
-  .btn-sm.rust:hover { background: var(--rust); color: white; border-color: var(--rust); }
-  .btn-sm:active { opacity: 0.75; }
+  .btn-sm.gold { border-color: var(--gold); color: var(--gold); }
+  .btn-sm.gold.on, .btn-sm.gold:hover { background: var(--gold); color: white; }
+  .btn-sm.moss { border-color: var(--moss); color: var(--moss); }
+  .btn-sm.moss.on, .btn-sm.moss:hover { background: var(--moss); color: white; }
+  .btn-sm.red { border-color: var(--red); color: var(--red); }
+  .btn-sm.red:hover { background: var(--red); color: white; }
+  .btn-sm.rust { border-color: var(--rust); color: var(--rust); }
+  .btn-sm.rust:hover { background: var(--rust); color: white; }
 
-  /* GEO / SPONTAN */
   .geo-sep { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0.9rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); }
   .geo-sep::before, .geo-sep::after { content: ''; flex: 1; height: 1px; background: var(--cream); }
   .radius-row { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem; flex-wrap: wrap; }
   .radius-row .lbl { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); margin-right: 0.2rem; }
-  .chip.rad.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-  .btn-geo {
-    width: 100%; font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem; font-weight: 500;
-    padding: 0.75rem; border-radius: 11px;
-    border: 1.5px solid var(--gold); background: transparent; color: var(--ink);
-    cursor: pointer; letter-spacing: 0.03em;
-    transition: background 0.18s, color 0.18s;
-    -webkit-appearance: none; -webkit-tap-highlight-color: transparent;
-  }
-  .btn-geo:hover { background: var(--gold); color: white; }
-  .btn-geo:active { opacity: 0.8; }
-  .btn-geo:disabled { opacity: 0.4; cursor: not-allowed; }
-  .spot-route { color: var(--moss); font-weight: 600; text-decoration: none; margin-left: auto; }
-  .geo-note { font-size: 0.7rem; color: var(--slate); margin-top: 0.5rem; line-height: 1.45; }
+  .geo-note { font-size: 0.7rem; color: var(--slate); margin: 0.5rem 0 0; line-height: 1.45; }
 
-  /* ZUGANGSCODE */
   .access-box { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid var(--cream); }
-  .access-row { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
-  .access-row input { flex: 1; min-width: 160px; }
+  .access-row { display: flex; gap: 0.5rem; align-items: center; margin-top: 0.35rem; }
+  .access-row input { flex: 1; min-width: 0; }
   .access-status { font-size: 0.7rem; color: var(--slate); margin-top: 0.4rem; }
 
-  /* ERROR / INFO */
+  .dest-confirm {
+    display: none; background: rgba(201,168,76,0.08); border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 9px; padding: 0.65rem 0.9rem; font-size: 0.82rem; margin-bottom: 0.9rem; line-height: 1.45;
+  }
+  .dest-confirm strong { color: var(--gold); }
+
   .error-box {
-    background: #fff5f5; border: 1px solid #fca5a5;
-    border-radius: 9px; padding: 0.8rem 1rem;
-    font-size: 0.82rem; color: #991b1b; margin-top: 0.75rem;
+    background: #fff5f5; border: 1px solid #fca5a5; border-radius: 9px; padding: 0.8rem 1rem;
+    font-size: 0.82rem; color: #991b1b; margin-top: 0.75rem; overflow-wrap: anywhere;
+  }
+  .info-box {
+    background: #f0fdf4; border: 1px solid #86efac; border-radius: 9px; padding: 0.8rem 1rem;
+    font-size: 0.82rem; color: #166534; margin-top: 0.75rem;
   }
 
-  /* LOADING */
   .loading { text-align: center; padding: 2.5rem 1rem; display: none; }
   .spinner {
-    width: 36px; height: 36px;
-    border: 3px solid var(--cream); border-top-color: var(--gold);
-    border-radius: 50%; animation: spin 0.85s linear infinite;
-    margin: 0 auto 0.9rem;
+    width: 36px; height: 36px; border: 3px solid var(--cream); border-top-color: var(--gold);
+    border-radius: 50%; animation: spin 0.85s linear infinite; margin: 0 auto 0.9rem;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   .loading p { font-size: 0.85rem; color: var(--slate); font-style: italic; }
 
-  /* RESULTS */
-  .results-hdr {
-    display: flex; align-items: baseline;
-    justify-content: space-between; flex-wrap: wrap;
-    gap: 0.5rem; margin-bottom: 1.1rem;
-  }
+  .results-hdr { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.1rem; }
   .results-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-style: italic; }
-  .results-meta  { font-size: 0.76rem; color: var(--slate); margin-top: 0.1rem; }
+  .results-meta { font-size: 0.76rem; color: var(--slate); margin-top: 0.1rem; }
 
-  /* SPOT CARDS */
   .spots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0.9rem; }
   .spot-card {
-    background: white; border: 1px solid rgba(201,168,76,0.2);
-    border-radius: 13px; overflow: hidden;
-    box-shadow: 0 2px 12px var(--shadow);
-    transition: transform 0.18s, box-shadow 0.18s, opacity 0.25s;
-    position: relative;
+    background: white; border: 1px solid rgba(201,168,76,0.2); border-radius: 13px; overflow: hidden;
+    box-shadow: 0 2px 12px var(--shadow); position: relative;
   }
-  .spot-card:hover { transform: translateY(-2px); box-shadow: 0 5px 20px var(--shadow); }
-  .spot-card.dismissed { opacity: 0; pointer-events: none; height: 0; overflow: hidden; margin: 0; }
   .spot-card.visited { border-color: var(--moss); }
   .spot-card.visited::after {
-    content: '\2713 Besucht';
-    position: absolute; top: 0.5rem; right: 0.5rem;
-    background: var(--moss); color: white;
-    font-size: 0.63rem; font-weight: 700;
+    content: '\2713 Besucht'; position: absolute; top: 0.5rem; right: 0.5rem;
+    background: var(--moss); color: white; font-size: 0.63rem; font-weight: 700;
     padding: 0.15rem 0.45rem; border-radius: 5px;
   }
-
-  .type-bar         { height: 4px; }
+  .type-bar { height: 4px; }
   .type-bar.culture { background: var(--rust); }
   .type-bar.hike    { background: var(--moss); }
   .type-bar.lost    { background: var(--lost); }
-  .type-bar.uap     { background: var(--uap);  }
+  .type-bar.uap     { background: var(--uap); }
   .type-bar.nature  { background: #2d8a5e; }
   .type-bar.gold    { background: var(--gold); }
-
   .spot-body { padding: 0.9rem 0.9rem 0.65rem; }
   .spot-badge {
-    display: inline-block; font-size: 0.63rem; font-weight: 700;
-    letter-spacing: 0.07em; text-transform: uppercase;
-    padding: 0.15rem 0.45rem; border-radius: 4px; margin-bottom: 0.45rem;
-    background: var(--cream); color: var(--slate);
+    display: inline-block; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase;
+    padding: 0.15rem 0.45rem; border-radius: 4px; margin-bottom: 0.45rem; background: var(--cream); color: var(--slate);
   }
   .spot-badge.culture { background: rgba(184,92,56,0.1);  color: var(--rust); }
   .spot-badge.hike    { background: rgba(74,103,65,0.1);  color: var(--moss); }
   .spot-badge.lost    { background: rgba(139,69,19,0.12); color: var(--lost); }
-  .spot-badge.uap     { background: rgba(123,63,160,0.1); color: var(--uap);  }
+  .spot-badge.uap     { background: rgba(123,63,160,0.1); color: var(--uap); }
   .spot-badge.nature  { background: rgba(45,138,94,0.1);  color: #2d8a5e; }
-
-  .spot-name { font-family: 'Playfair Display', serif; font-size: 1rem; line-height: 1.25; margin-bottom: 0.4rem; }
   .spot-country { font-size: 0.68rem; color: var(--slate); margin-bottom: 0.35rem; font-style: italic; }
+  .spot-name { font-family: 'Playfair Display', serif; font-size: 1rem; line-height: 1.25; margin-bottom: 0.4rem; }
   .spot-desc { font-size: 0.8rem; line-height: 1.52; color: #555; margin-bottom: 0.6rem; }
-  .spot-hl   { font-size: 0.74rem; color: var(--gold); font-weight: 500; margin-bottom: 0.3rem; }
-  .spot-tip  { font-size: 0.72rem; color: var(--slate); font-style: italic; margin-bottom: 0.6rem; }
-  .spot-meta { display: flex; gap: 0.9rem; font-size: 0.72rem; color: var(--slate); padding-top: 0.6rem; border-top: 1px solid var(--cream); flex-wrap: wrap; }
-  .spot-actions { display: flex; gap: 0.35rem; padding: 0.55rem 0.9rem; background: var(--paper); border-top: 1px solid var(--cream); }
+  .spot-hl { font-size: 0.74rem; color: var(--gold); font-weight: 500; margin-bottom: 0.3rem; }
+  .spot-tip { font-size: 0.72rem; color: var(--slate); font-style: italic; margin-bottom: 0.6rem; }
+  .spot-meta {
+    display: flex; gap: 0.9rem; font-size: 0.72rem; color: var(--slate); padding-top: 0.6rem;
+    border-top: 1px solid var(--cream); flex-wrap: wrap; align-items: center;
+  }
+  .spot-route { color: var(--moss); font-weight: 600; text-decoration: none; margin-left: auto; }
+  .spot-actions { display: flex; gap: 0.35rem; flex-wrap: wrap; padding: 0.55rem 0.9rem; background: var(--paper); border-top: 1px solid var(--cream); }
 
-  /* TRIPS PAGE */
   .trips-empty { text-align: center; padding: 3rem 1rem; color: var(--slate); font-style: italic; font-size: 0.9rem; }
   .trip-card { background: white; border: 1px solid rgba(201,168,76,0.2); border-radius: 13px; overflow: hidden; box-shadow: 0 2px 12px var(--shadow); margin-bottom: 1rem; }
   .trip-header { display: flex; align-items: center; justify-content: space-between; padding: 0.9rem 1rem; cursor: pointer; gap: 0.75rem; }
-  .trip-header:hover { background: rgba(201,168,76,0.04); }
-  .trip-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; flex: 1; }
+  .trip-name { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic; }
   .trip-meta { font-size: 0.72rem; color: var(--slate); }
   .trip-chevron { font-size: 0.8rem; color: var(--slate); transition: transform 0.2s; }
   .trip-card.open .trip-chevron { transform: rotate(180deg); }
@@ -293,13 +188,11 @@
   .trip-spot-row:last-child { border-bottom: none; }
   .tsr-name { flex: 1; min-width: 100px; font-weight: 500; }
   .tsr-type { font-size: 0.68rem; color: var(--slate); }
-  .tsr-vis  { font-size: 0.72rem; color: var(--moss); font-weight: 500; }
+  .tsr-vis { font-size: 0.72rem; color: var(--moss); font-weight: 500; }
   .trip-footer { display: flex; gap: 0.5rem; padding: 0.7rem 1rem; border-top: 1px solid var(--cream); background: var(--paper); }
 
-  /* BLACKLIST */
   .bl-item { display: flex; align-items: center; gap: 0.6rem; background: white; border: 1px solid var(--cream); border-radius: 9px; padding: 0.5rem 0.75rem; font-size: 0.82rem; margin-bottom: 0.4rem; }
   .bl-name { flex: 1; }
-  .bl-dest-lbl { font-size: 0.68rem; color: var(--slate); }
   .bl-group-hdr { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--slate); margin: 1rem 0 0.5rem; }
 </style>
 </head>
@@ -308,13 +201,13 @@
 <header>
   <div class="logo">Fern<span>weh</span></div>
   <div class="tabs">
-    <button class="tab active" type="button" onclick="showPage('page-search')">Suche</button>
-    <button class="tab" type="button" onclick="showPage('page-trips')">Meine Reisen <span class="bdg" id="bdg-trips" style="display:none">0</span></button>
-    <button class="tab" type="button" onclick="showPage('page-bl')">Abgelehnt <span class="bdg" id="bdg-bl" style="display:none">0</span></button>
+    <button class="tab active" type="button" onclick="showPage('page-search', this)">Suche</button>
+    <button class="tab" type="button" onclick="showPage('page-trips', this)">Meine Reisen <span class="bdg" id="bdg-trips" style="display:none">0</span></button>
+    <button class="tab" type="button" onclick="showPage('page-bl', this)">Abgelehnt <span class="bdg" id="bdg-bl" style="display:none">0</span></button>
   </div>
 </header>
 
-<!-- PAGE: SUCHE -->
+<!-- SUCHE -->
 <div class="page active" id="page-search">
   <div class="search-card">
     <h2>Wohin geht die Reise?</h2>
@@ -338,12 +231,11 @@
       <div class="chip on c-lost"  data-cat="lost-places"         data-cls="c-lost">Lost Places</div>
       <div class="chip on c-uap"   data-cat="uap"                 data-cls="c-uap">UAP-Hotspots</div>
       <div class="chip on c-natur" data-cat="natur"               data-cls="c-natur">Natur</div>
-      <div class="chip"            data-cat="kulinarik"            data-cls="">Kulinarik</div>
+      <div class="chip"            data-cat="kulinarik"           data-cls="">Kulinarik</div>
     </div>
 
-    <button class="btn-primary" id="btn-search" type="button" onclick="startSearch()">
-      Spots entdecken
-    </button>
+    <button class="btn-primary" id="btn-search" type="button" onclick="startSearch()">Spots entdecken</button>
+
     <div class="geo-sep">oder spontan</div>
 
     <div class="radius-row" id="radius-row">
@@ -353,14 +245,12 @@
       <div class="chip rad" data-r="50">50 km</div>
     </div>
 
-    <button class="btn-geo" id="btn-geo" type="button" onclick="startNearby()">
-      &#128205; In meiner N&auml;he entdecken
-    </button>
+    <button class="btn-geo" id="btn-geo" type="button" onclick="startNearby()">&#128205; In meiner N&auml;he entdecken</button>
     <div class="geo-note">Nutzt die Kategorien von oben. Entfernungen sind Luftlinie ab deinem aktuellen Standort.</div>
 
     <div class="access-box">
       <label>Zugangscode</label>
-      <div class="access-row" style="margin-top:0.35rem">
+      <div class="access-row">
         <input type="password" id="inp-secret" placeholder="Code eingeben" autocomplete="off" />
         <button class="btn-sm gold" type="button" onclick="saveSecret()">Speichern</button>
       </div>
@@ -379,22 +269,20 @@
     <div class="results-hdr">
       <div>
         <div class="results-title" id="results-title"></div>
-        <div class="results-meta"  id="results-meta"></div>
+        <div class="results-meta" id="results-meta"></div>
       </div>
-      <button class="btn-sm gold" type="button" id="btn-save-trip" onclick="saveCurrentTrip()" style="display:none">
-        Reise speichern
-      </button>
+      <button class="btn-sm gold" type="button" id="btn-save-trip" onclick="saveCurrentTrip()" style="display:none">Reise speichern</button>
     </div>
     <div class="spots-grid" id="spots-grid"></div>
   </div>
 </div>
 
-<!-- PAGE: MEINE REISEN -->
+<!-- MEINE REISEN -->
 <div class="page" id="page-trips">
   <div id="trips-list"></div>
 </div>
 
-<!-- PAGE: ABGELEHNT -->
+<!-- ABGELEHNT -->
 <div class="page" id="page-bl">
   <p style="font-size:0.82rem;color:var(--slate);margin-bottom:1rem;line-height:1.5;">
     Abgelehnte Spots werden bei neuen Suchen f&uuml;r dasselbe Ziel &uuml;bersprungen.
@@ -407,20 +295,21 @@
 
 <script>
 /* =================================================================
-   CONFIG
+   KONFIGURATION
    ================================================================= */
 var WORKER = 'https://finnhub-proxy.zzbuk.workers.dev';
+var MODEL  = 'claude-haiku-5-5';
 
 /* =================================================================
-   TYPE CONFIG
+   TYPEN
    ================================================================= */
 var TYPE = {
-  'sehenswuerdigkeiten': { label: 'Sehenswürdigkeit', bar: 'culture', badge: 'culture' },
-  'wandern':             { label: 'Wandertipp',        bar: 'hike',    badge: 'hike'    },
-  'lost-places':         { label: 'Lost Place',        bar: 'lost',    badge: 'lost'    },
-  'uap':                 { label: 'UAP-Hotspot',       bar: 'uap',     badge: 'uap'     },
-  'natur':               { label: 'Natur',             bar: 'nature',  badge: 'nature'  },
-  'kulinarik':           { label: 'Kulinarik',         bar: 'gold',    badge: ''        }
+  'sehenswuerdigkeiten': { label: 'Sehensw\u00fcrdigkeit', bar: 'culture', badge: 'culture' },
+  'wandern':             { label: 'Wandertipp',            bar: 'hike',    badge: 'hike'    },
+  'lost-places':         { label: 'Lost Place',            bar: 'lost',    badge: 'lost'    },
+  'uap':                 { label: 'UAP-Hotspot',           bar: 'uap',     badge: 'uap'     },
+  'natur':               { label: 'Natur',                 bar: 'nature',  badge: 'nature'  },
+  'kulinarik':           { label: 'Kulinarik',             bar: 'gold',    badge: ''        }
 };
 
 /* =================================================================
@@ -428,15 +317,13 @@ var TYPE = {
    ================================================================= */
 var activeCats  = ['sehenswuerdigkeiten','wandern','lost-places','uap','natur'];
 var curSpots    = [];
-var curDest     = '';    // canonical destination name returned by AI
+var curDest     = '';
 var curQuartier = '';
+var radiusKm    = 25;
 
 var trips     = JSON.parse(localStorage.getItem('fw_trips')     || '[]');
 var blacklist = JSON.parse(localStorage.getItem('fw_blacklist') || '[]');
 
-/* =================================================================
-   LOADING TEXTS
-   ================================================================= */
 var loadingTexts = [
   'Validiere Reiseziel und Nachbarl\u00e4nder \u2026',
   'Durchst\u00f6bere verlassene Orte und Wanderpfade \u2026',
@@ -446,20 +333,19 @@ var loadingTexts = [
 var loadingInterval;
 
 /* =================================================================
-   TABS
+   SEITEN / TABS
    ================================================================= */
-function showPage(id) {
+function showPage(id, tabEl) {
   document.querySelectorAll('.page').forEach(function(p) { p.classList.remove('active'); });
   document.querySelectorAll('.tab').forEach(function(t) { t.classList.remove('active'); });
   document.getElementById(id).classList.add('active');
-  var map = { 'page-search': 0, 'page-trips': 1, 'page-bl': 2 };
-  document.querySelectorAll('.tab')[map[id]].classList.add('active');
+  tabEl.classList.add('active');
   if (id === 'page-trips') renderTrips();
-  if (id === 'page-bl')    renderBL();
+  if (id === 'page-bl') renderBL();
 }
 
 /* =================================================================
-   FILTER CHIPS
+   CHIPS
    ================================================================= */
 document.getElementById('filter-row').addEventListener('click', function(e) {
   var chip = e.target.closest('.chip');
@@ -476,13 +362,38 @@ document.getElementById('filter-row').addEventListener('click', function(e) {
   }
 });
 
+document.getElementById('radius-row').addEventListener('click', function(e) {
+  var chip = e.target.closest('.rad');
+  if (!chip) return;
+  document.querySelectorAll('.rad').forEach(function(c) { c.classList.remove('on'); });
+  chip.classList.add('on');
+  radiusKm = parseInt(chip.dataset.r, 10);
+});
+
 /* =================================================================
-   API CALL
-   The worker sends anthropic-beta: web-search which can cause tool_use
-   blocks instead of plain text. We extract text from all block types.
+   ZUGANGSCODE (nur lokal im Browser)
+   ================================================================= */
+function getSecret() { return localStorage.getItem('fw_secret') || ''; }
+
+function saveSecret() {
+  var v = document.getElementById('inp-secret').value.trim();
+  if (!v) { showError('Bitte einen Zugangscode eingeben.'); return; }
+  localStorage.setItem('fw_secret', v);
+  document.getElementById('inp-secret').value = '';
+  showError('');
+  updateSecretStatus();
+}
+
+function updateSecretStatus() {
+  document.getElementById('secret-status').textContent =
+    getSecret() ? 'Zugangscode ist auf diesem Ger\u00e4t gespeichert.' : 'Noch kein Zugangscode gespeichert.';
+}
+
+/* =================================================================
+   API
+   Worker v2.34: nur eine User-Nachricht, kein system-Feld, Header X-App-Secret.
    ================================================================= */
 function callApi(payload) {
-  // Worker v2.34 akzeptiert nur eine User-Nachricht ohne system-Feld
   if (payload.system) {
     payload.messages = [{ role: 'user', content: payload.system + '\n\n' + payload.messages[0].content }];
     delete payload.system;
@@ -498,38 +409,36 @@ function callApi(payload) {
         var snippet = (txt || '').replace(/\s+/g, ' ').substring(0, 160);
         throw new Error('HTTP ' + r.status + ' vom Worker' + (snippet ? ' \u2013 ' + snippet : ''));
       }
-      try { return JSON.parse(txt); }
+      var data;
+      try { data = JSON.parse(txt); }
       catch(e) { throw new Error('Worker lieferte kein JSON: ' + txt.substring(0, 120)); }
+      var text = '';
+      if (data.content && Array.isArray(data.content)) {
+        data.content.forEach(function(block) {
+          if (block.type === 'text' && block.text) text += block.text;
+        });
+      }
+      data._extractedText = text;
+      return data;
     });
-  })
-  .then(function(data) {
-    // Extract text from response, handling tool_use / web_search blocks
-    if (data.error) return data; // let caller handle
-    var text = '';
-    if (data.content && Array.isArray(data.content)) {
-      data.content.forEach(function(block) {
-        if (block.type === 'text' && block.text) {
-          text += block.text;
-        }
-        // tool_result blocks may contain text inside
-        if (block.type === 'tool_result' && Array.isArray(block.content)) {
-          block.content.forEach(function(inner) {
-            if (inner.type === 'text') text += inner.text;
-          });
-        }
-      });
-    } else if (data.text) {
-      text = data.text;
-    } else if (typeof data === 'string') {
-      text = data;
-    }
-    data._extractedText = text;
-    return data;
   });
 }
 
+// Parst JSON. Ist die Antwort mitten im letzten Spot abgeschnitten,
+// werden nur die vollständig gelieferten Spots übernommen.
+function parseSpotJson(raw) {
+  var j1 = raw.indexOf('{'), j2 = raw.lastIndexOf('}');
+  if (j1 < 0 || j2 <= j1) return null;
+  raw = raw.substring(j1, j2 + 1);
+  try { return JSON.parse(raw); } catch(e) {}
+  for (var p = raw.lastIndexOf('}'); p > 0; p = raw.lastIndexOf('}', p - 1)) {
+    try { return JSON.parse(raw.substring(0, p + 1) + ']}'); } catch(e) {}
+  }
+  return null;
+}
+
 /* =================================================================
-   SEARCH
+   SUCHE NACH REISEZIEL
    ================================================================= */
 function startSearch() {
   var ort      = document.getElementById('inp-ort').value.trim();
@@ -539,122 +448,72 @@ function startSearch() {
   if (!ort) { showError('Bitte ein Reiseziel eingeben.'); return; }
   if (activeCats.length === 0) { showError('Bitte mindestens eine Kategorie w\u00e4hlen.'); return; }
 
-  document.getElementById('results').style.display   = 'none';
-  document.getElementById('btn-save-trip').style.display = 'none';
-  document.getElementById('dest-confirm').style.display  = 'none';
-  document.getElementById('loading').style.display   = 'block';
-  document.getElementById('btn-search').disabled     = true;
-
-  var li = 0;
-  loadingInterval = setInterval(function() {
-    li = (li + 1) % loadingTexts.length;
-    document.getElementById('loading-text').textContent = loadingTexts[li];
-  }, 1900);
+  setBusy(true, 'Validiere Reiseziel und Nachbarl\u00e4nder \u2026');
+  hideResults();
 
   var catNames = activeCats.map(function(c) { return TYPE[c] ? TYPE[c].label : c; }).join(', ');
 
-  // Build blacklist hint for this region
   var blNames = blacklist
     .filter(function(b) { return normDest(b.dest) === normDest(ort); })
     .map(function(b) { return b.name; });
-  var blHint = blNames.length > 0
-    ? 'Diese Orte wurden vom Nutzer abgelehnt, NICHT nennen: ' + blNames.join(', ') + '.\n'
-    : '';
+  var blHint = blNames.length ? 'Diese Orte wurden abgelehnt, NICHT nennen: ' + blNames.join(', ') + '.\n' : '';
 
   var distHint = quartier
     ? 'Der Nutzer \u00fcbernachtet in "' + quartier + '". Berechne Distanz (km) und Autofahrtzeit (Minuten) von dort zu jedem Spot.'
     : 'Kein \u00dcbernachtungsort angegeben. Sch\u00e4tze Distanzen vom Zentrum des Reiseziels.';
 
-  var system = 'Du bist ein Reiseguide-Experte. Antworte AUSSCHLIESSLICH mit einem reinen JSON-Objekt. KEINE Markdown-Backticks, KEIN Text vor oder nach dem JSON-Objekt.';
+  var system = 'Du bist ein Reiseguide-Experte. Antworte AUSSCHLIESSLICH mit einem reinen JSON-Objekt. KEINE Markdown-Backticks, KEIN Text vor oder nach dem JSON.';
 
   var prompt =
     'Reiseziel des Nutzers: "' + ort + '"\n\n' +
-
-    'SCHRITT 1 - Ortsvalidierung:\n' +
-    'Identifiziere den genauen Ort eindeutig. Korrigiere Tippfehler und verwende den offiziellen Namen.\n' +
-    'Wenn der Ort an einer Grenze liegt (innerhalb 80km zu einem Nachbarland), berücksichtige auch Spots im Nachbarland.\n\n' +
-
-    'SCHRITT 2 - Spots generieren:\n' +
-    'Erstelle 6 bis 8 interessante Spots.\n' +
-    'Kategorien: ' + catNames + '\n' +
-    distHint + '\n' +
-    blHint +
+    'SCHRITT 1 - Ortsvalidierung: Identifiziere den genauen Ort. Korrigiere Tippfehler und verwende den offiziellen Namen. ' +
+    'Liegt der Ort nahe einer Grenze (bis 80 km), berücksichtige auch Spots im Nachbarland.\n\n' +
+    'SCHRITT 2 - Spots: Erstelle 5 bis 7 Spots.\n' +
+    'Kategorien: ' + catNames + '\n' + distHint + '\n' + blHint +
     'Regeln:\n' +
-    '- Lost Places: verlassene Orte (Fabriken, Sanatorien, Kasernen, Hotels) mit Geschichte und Mythos.\n' +
-    '- UAP-Hotspots: Orte mit UAP-Sichtungen, Kraftorte, Ley-Linien, mystische Ph\u00e4nomene.\n' +
-    '- Wandern: Trail-Name, L\u00e4nge km, Schwierigkeit (leicht/mittel/schwer), Highlights.\n' +
-    '- Beschreibungen: 2-3 kurze S\u00e4tze.\n' +
-    '- Gib bei jedem Spot auch das Land an (country-Feld), besonders wenn Nachbarl\u00e4nder einbezogen werden.\n\n' +
-
-    'Antworte NUR mit diesem JSON (kein anderer Text):\n' +
-    '{"destination":"Offizieller Ortsname","region":"Region/Land","border_note":"Leer oder z.B. Auch Spots aus Bulgarien (Grenzn\u00e4he)","spots":[{"id":"s1","name":"Name","country":"Rum\u00e4nien","type":"wandern","description":"Text","distanz_km":12,"fahrzeit_min":18,"besonderheit":"Highlight","tipp":"Tipp"}]}';
+    '- Lost Places: verlassene Orte mit Geschichte und Mythos.\n' +
+    '- UAP-Hotspots: Orte mit UAP-Sichtungen, Kraftorte, Ley-Linien.\n' +
+    '- Wandern: Trail-Name, Länge km, Schwierigkeit (leicht/mittel/schwer), Highlights.\n' +
+    '- Beschreibungen: höchstens 2 kurze Sätze.\n' +
+    '- Gib bei jedem Spot das Land an (country).\n\n' +
+    'Antworte NUR mit diesem JSON:\n' +
+    '{"destination":"Offizieller Ortsname","region":"Region/Land","border_note":"","spots":[{"id":"s1","name":"Name","country":"Land","type":"wandern","description":"Text","distanz_km":12,"fahrzeit_min":18,"besonderheit":"Highlight","tipp":"Tipp"}]}';
 
   callApi({
-    model: 'claude-haiku-5-5',
-    max_tokens: 4000,
+    model: MODEL,
+    max_tokens: 3000,
     system: system,
     messages: [{ role: 'user', content: prompt }]
   })
   .then(function(data) {
-    clearInterval(loadingInterval);
-    document.getElementById('loading').style.display  = 'none';
-    document.getElementById('btn-search').disabled    = false;
+    setBusy(false);
+    if (data.error) { showError('API-Fehler: ' + (data.error.message || JSON.stringify(data.error))); return; }
 
-    if (data.error) {
-      showError('API-Fehler: ' + (data.error.message || JSON.stringify(data.error)));
-      return;
-    }
+    var parsed = parseSpotJson(data._extractedText || '');
+    if (!parsed) { showError('Antwort unvollst\u00e4ndig. Bitte nochmal versuchen.'); return; }
 
-    var raw = data._extractedText || '';
-    if (!raw) { showError('Leere Antwort vom Server.'); return; }
-
-    // Extract JSON object robustly
-    var j1 = raw.indexOf('{'), j2 = raw.lastIndexOf('}');
-    if (j1 >= 0 && j2 > j1) raw = raw.substring(j1, j2 + 1);
-    else raw = raw.replace(/```json/gi,'').replace(/```/g,'').trim();
-
-    var parsed;
-    try { parsed = JSON.parse(raw); }
-    catch(e) { showError('JSON-Fehler: ' + e.message + ' | ' + raw.substring(0,120)); return; }
-
-    // Filter out blacklisted spots
-    curSpots = (parsed.spots || []).filter(function(s) {
-      return !isBlacklisted(s.name, ort);
-    });
+    curSpots    = (parsed.spots || []).filter(function(s) { return !isBlacklisted(s.name, ort); });
     curDest     = parsed.destination || ort;
     curQuartier = quartier;
 
-    // Show destination confirmation
-    var confirmEl = document.getElementById('dest-confirm');
-    var confirmTxt = 'Reiseziel erkannt: <strong>' + esc(curDest) + '</strong>';
-    if (parsed.region)      confirmTxt += ' &middot; ' + esc(parsed.region);
-    if (parsed.border_note) confirmTxt += '<br><em>' + esc(parsed.border_note) + '</em>';
-    confirmEl.innerHTML = confirmTxt;
-    confirmEl.style.display = 'block';
+    var box = document.getElementById('dest-confirm');
+    var t = 'Reiseziel erkannt: <strong>' + esc(curDest) + '</strong>';
+    if (parsed.region) t += ' &middot; ' + esc(parsed.region);
+    if (parsed.border_note) t += '<br><em>' + esc(parsed.border_note) + '</em>';
+    box.innerHTML = t;
+    box.style.display = 'block';
 
     renderResults();
   })
   .catch(function(e) {
-    clearInterval(loadingInterval);
-    document.getElementById('loading').style.display  = 'none';
-    document.getElementById('btn-search').disabled    = false;
+    setBusy(false);
     showError('Verbindungsfehler: ' + (e.message || 'Unbekannt'));
   });
 }
 
 /* =================================================================
-   SPONTAN: STANDORT + NAEHE
+   UMKREIS / STANDORT
    ================================================================= */
-var radiusKm = 25;
-
-document.getElementById('radius-row').addEventListener('click', function(e) {
-  var chip = e.target.closest('.rad');
-  if (!chip) return;
-  document.querySelectorAll('.rad').forEach(function(c) { c.classList.remove('on'); });
-  chip.classList.add('on');
-  radiusKm = parseInt(chip.dataset.r, 10);
-});
-
 function haversineKm(lat1, lon1, lat2, lon2) {
   var R = 6371, rad = Math.PI / 180;
   var dLat = (lat2 - lat1) * rad, dLon = (lon2 - lon1) * rad;
@@ -663,11 +522,15 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function mapsUrl(spot) {
-  if (typeof spot.lat === 'number' && typeof spot.lng === 'number') {
-    return 'https://www.google.com/maps/dir/?api=1&destination=' + spot.lat + ',' + spot.lng;
-  }
-  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((spot.name || '') + ' ' + (curDest || ''));
+function getPosition() {
+  return new Promise(function(resolve, reject) {
+    if (!navigator.geolocation) { reject(new Error('Dieses Ger\u00e4t unterst\u00fctzt keine Standortabfrage.')); return; }
+    navigator.geolocation.getCurrentPosition(resolve, function(err) {
+      if (err.code === 1) reject(new Error('Standortzugriff verweigert. In den iPhone-Einstellungen unter Datenschutz \u2192 Ortungsdienste \u2192 Safari-Websites auf \u201eBeim Verwenden\u201c stellen.'));
+      else if (err.code === 3) reject(new Error('Standortabfrage hat zu lange gedauert. Bitte nochmal versuchen.'));
+      else reject(new Error('Standort konnte nicht ermittelt werden.'));
+    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+  });
 }
 
 function reverseGeocode(lat, lng) {
@@ -675,37 +538,19 @@ function reverseGeocode(lat, lng) {
     .then(function(r) { if (!r.ok) throw new Error('geocode'); return r.json(); })
     .then(function(d) {
       var a = d.address || {};
-      var place = a.village || a.town || a.city || a.municipality || a.county || '';
-      var land = a.country || '';
-      return { place: place, country: land };
+      return { place: a.village || a.town || a.city || a.municipality || a.county || '', country: a.country || '' };
     })
     .catch(function() { return { place: '', country: '' }; });
-}
-
-function getPosition() {
-  return new Promise(function(resolve, reject) {
-    if (!navigator.geolocation) { reject(new Error('Dieses Ger\u00e4t unterst\u00fctzt keine Standortabfrage.')); return; }
-    navigator.geolocation.getCurrentPosition(resolve, function(err) {
-      if (err.code === 1) reject(new Error('Standortzugriff verweigert. In den iPhone-Einstellungen unter Datenschutz \u2192 Ortungsdienste \u2192 Safari-Websites auf \u201eBeim Verwenden\u201c stellen.'));
-      else if (err.code === 3) reject(new Error('Standortabfrage hat zu lange gedauert. Bitte nochmal versuchen (am besten im Freien).'));
-      else reject(new Error('Standort konnte nicht ermittelt werden.'));
-    }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
-  });
 }
 
 function startNearby() {
   showError('');
   if (activeCats.length === 0) { showError('Bitte mindestens eine Kategorie w\u00e4hlen.'); return; }
 
-  document.getElementById('results').style.display      = 'none';
-  document.getElementById('btn-save-trip').style.display = 'none';
-  document.getElementById('dest-confirm').style.display  = 'none';
-  document.getElementById('loading').style.display      = 'block';
-  document.getElementById('btn-search').disabled        = true;
-  document.getElementById('btn-geo').disabled           = true;
-  document.getElementById('loading-text').textContent   = 'Ermittle deinen Standort \u2026';
+  setBusy(true, 'Ermittle deinen Standort \u2026');
+  hideResults();
 
-  var pos, geo;
+  var pos, geo, ortName;
 
   getPosition()
   .then(function(p) {
@@ -716,70 +561,56 @@ function startNearby() {
   .then(function(g) {
     geo = g;
     var lat = pos.latitude, lng = pos.longitude;
-    var ortName = g.place ? (g.place + (g.country ? ', ' + g.country : '')) : (lat.toFixed(4) + ', ' + lng.toFixed(4));
+    ortName = g.place ? (g.place + (g.country ? ', ' + g.country : '')) : (lat.toFixed(4) + ', ' + lng.toFixed(4));
     var catNames = activeCats.map(function(c) { return TYPE[c] ? TYPE[c].label : c; }).join(', ');
 
     var blNames = blacklist
       .filter(function(b) { return normDest(b.dest) === normDest(g.place || ortName); })
       .map(function(b) { return b.name; });
-    var blHint = blNames.length > 0 ? 'Diese Orte wurden abgelehnt, NICHT nennen: ' + blNames.join(', ') + '.\n' : '';
+    var blHint = blNames.length ? 'Diese Orte wurden abgelehnt, NICHT nennen: ' + blNames.join(', ') + '.\n' : '';
 
-    var system = 'Du bist ein Reiseguide-Experte. Antworte AUSSCHLIESSLICH mit einem reinen JSON-Objekt. KEINE Markdown-Backticks, KEIN Text vor oder nach dem JSON-Objekt.';
+    var system = 'Du bist ein Reiseguide-Experte. Antworte AUSSCHLIESSLICH mit einem reinen JSON-Objekt. KEINE Markdown-Backticks, KEIN Text vor oder nach dem JSON.';
 
     var prompt =
       'Der Nutzer steht JETZT bei GPS-Koordinaten ' + lat.toFixed(5) + ', ' + lng.toFixed(5) +
-      (g.place ? ' (' + ortName + ')' : '') + ' und will spontan Ausfl\u00fcge in der N\u00e4he machen.\n\n' +
-      'Nenne 6 bis 8 Spots im Umkreis von h\u00f6chstens ' + radiusKm + ' km Luftlinie. Grenzen spielen keine Rolle, Spots im Nachbarland sind erlaubt, wenn sie im Umkreis liegen.\n' +
-      'Kategorien: ' + catNames + '\n' +
-      blHint +
+      (g.place ? ' (' + ortName + ')' : '') + ' und will spontan Ausflüge in der Nähe machen.\n\n' +
+      'Nenne 5 bis 7 Spots im Umkreis von höchstens ' + radiusKm + ' km Luftlinie. Grenzen spielen keine Rolle.\n' +
+      'Kategorien: ' + catNames + '\n' + blHint +
       'Regeln:\n' +
-      '- Nur reale, konkret benennbare Orte. Keine erfundenen Namen.\n' +
-      '- Gib f\u00fcr jeden Spot lat und lng als Dezimalgrad an. Wenn du dir bei den Koordinaten nicht sicher bist, lass lat und lng weg.\n' +
-      '- Lost Places: verlassene Orte mit Geschichte. UAP-Hotspots: Orte mit Sichtungen oder Legenden. Wandern: Trail-Name, L\u00e4nge km, Schwierigkeit.\n' +
-      '- Beschreibungen: 2-3 kurze S\u00e4tze.\n\n' +
+      '- Nur reale, konkret benennbare Orte.\n' +
+      '- Gib für jeden Spot lat und lng als Dezimalgrad an. Bist du unsicher, lass lat und lng weg.\n' +
+      '- Beschreibungen: höchstens 2 kurze Sätze.\n\n' +
       'Antworte NUR mit diesem JSON:\n' +
       '{"spots":[{"id":"s1","name":"Name","country":"Land","type":"wandern","description":"Text","lat":45.4,"lng":25.5,"besonderheit":"Highlight","tipp":"Tipp"}]}';
 
     return callApi({
-      model: 'claude-haiku-5-5',
-      max_tokens: 4000,
+      model: MODEL,
+      max_tokens: 3000,
       system: system,
       messages: [{ role: 'user', content: prompt }]
-    }).then(function(data) { return { data: data, ortName: ortName }; });
+    });
   })
-  .then(function(res) {
-    clearInterval(loadingInterval);
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('btn-search').disabled   = false;
-    document.getElementById('btn-geo').disabled      = false;
-
-    var data = res.data;
+  .then(function(data) {
+    setBusy(false);
     if (data.error) { showError('API-Fehler: ' + (data.error.message || JSON.stringify(data.error))); return; }
 
-    var raw = data._extractedText || '';
-    if (!raw) { showError('Leere Antwort vom Server.'); return; }
-    var j1 = raw.indexOf('{'), j2 = raw.lastIndexOf('}');
-    if (j1 >= 0 && j2 > j1) raw = raw.substring(j1, j2 + 1);
-    else raw = raw.replace(/```json/gi, '').replace(/```/g, '').trim();
-
-    var parsed;
-    try { parsed = JSON.parse(raw); }
-    catch(e) { showError('JSON-Fehler: ' + e.message + ' | ' + raw.substring(0, 120)); return; }
+    var parsed = parseSpotJson(data._extractedText || '');
+    if (!parsed) { showError('Antwort unvollst\u00e4ndig. Bitte nochmal versuchen.'); return; }
 
     var lat = pos.latitude, lng = pos.longitude;
-    var spots = (parsed.spots || []).filter(function(s) { return !isBlacklisted(s.name, geo.place || res.ortName); });
+    var spots = (parsed.spots || []).filter(function(s) { return !isBlacklisted(s.name, geo.place || ortName); });
 
     spots.forEach(function(s) {
-      s.lat = (typeof s.lat === 'number') ? s.lat : parseFloat(s.lat);
-      s.lng = (typeof s.lng === 'number') ? s.lng : parseFloat(s.lng);
-      if (isNaN(s.lat) || isNaN(s.lng)) { delete s.lat; delete s.lng; s.distanz_km = null; s.fahrzeit_min = 0; return; }
-      var d = haversineKm(lat, lng, s.lat, s.lng);
+      var sLat = parseFloat(s.lat), sLng = parseFloat(s.lng);
+      if (isNaN(sLat) || isNaN(sLng)) { s.distanz_km = null; s.fahrzeit_min = 0; return; }
+      s.lat = sLat; s.lng = sLng;
+      var d = haversineKm(lat, lng, sLat, sLng);
       s.distanz_km = Math.round(d * 10) / 10;
       s.fahrzeit_min = Math.max(5, Math.round(d * 1.35 / 50 * 60));
       s.luftlinie = true;
     });
 
-    // Offensichtlich zu weit entfernte Spots (Koordinaten-Ausreisser) verwerfen, Rest nach Distanz sortieren
+    // Koordinaten-Ausreißer verwerfen, Rest nach Distanz sortieren
     spots = spots.filter(function(s) { return s.distanz_km === null || s.distanz_km <= radiusKm * 1.25; });
     spots.sort(function(a, b) {
       if (a.distanz_km === null) return 1;
@@ -791,114 +622,119 @@ function startNearby() {
     curDest     = (geo.place || 'Mein Standort') + ' (Umkreis ' + radiusKm + ' km)';
     curQuartier = 'aktueller Standort';
 
-    var confirmEl = document.getElementById('dest-confirm');
-    confirmEl.innerHTML = 'Standort: <strong>' + esc(res.ortName) + '</strong> &middot; Genauigkeit ca. ' + Math.round(pos.accuracy) + ' m' +
-      '<br><em>Fahrzeit grob gesch&auml;tzt aus der Luftlinie. F&uuml;r die genaue Route den Link auf der Karte nutzen.</em>';
-    confirmEl.style.display = 'block';
+    var box = document.getElementById('dest-confirm');
+    box.innerHTML = 'Standort: <strong>' + esc(ortName) + '</strong> &middot; Genauigkeit ca. ' + Math.round(pos.accuracy) + ' m' +
+      '<br><em>Fahrzeit grob gesch\u00e4tzt aus der Luftlinie. F\u00fcr die genaue Route den Link auf der Karte nutzen.</em>';
+    box.style.display = 'block';
 
     if (spots.length === 0) { showError('Keine passenden Spots gefunden. Gr\u00f6\u00dferen Umkreis oder andere Kategorien probieren.'); return; }
     renderResults();
   })
   .catch(function(e) {
-    clearInterval(loadingInterval);
-    document.getElementById('loading').style.display = 'none';
-    document.getElementById('btn-search').disabled   = false;
-    document.getElementById('btn-geo').disabled      = false;
+    setBusy(false);
     showError(e.message || 'Unbekannter Fehler');
   });
 }
 
 /* =================================================================
-   RENDER RESULTS
+   ERGEBNISSE
    ================================================================= */
+function setBusy(on, text) {
+  document.getElementById('loading').style.display = on ? 'block' : 'none';
+  document.getElementById('btn-search').disabled = on;
+  document.getElementById('btn-geo').disabled = on;
+  if (on && text) document.getElementById('loading-text').textContent = text;
+  if (on) {
+    var li = 0;
+    clearInterval(loadingInterval);
+    loadingInterval = setInterval(function() {
+      li = (li + 1) % loadingTexts.length;
+      document.getElementById('loading-text').textContent = loadingTexts[li];
+    }, 1900);
+  } else {
+    clearInterval(loadingInterval);
+  }
+}
+
+function hideResults() {
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('btn-save-trip').style.display = 'none';
+  document.getElementById('dest-confirm').style.display = 'none';
+}
+
 function renderResults() {
   var grid = document.getElementById('spots-grid');
   grid.innerHTML = '';
-
   document.getElementById('results-title').textContent = curDest;
-  document.getElementById('results-meta').textContent  =
-    curSpots.length + ' Spots' + (curQuartier ? ' \u00b7 ab ' + curQuartier : '');
+  document.getElementById('results-meta').textContent =
+    curSpots.length + ' Spots' + (curQuartier ? ' \u00b7 ' + curQuartier : '');
   document.getElementById('results').style.display = 'block';
-  document.getElementById('btn-save-trip').style.display = curSpots.length > 0 ? 'inline-block' : 'none';
-
+  document.getElementById('btn-save-trip').style.display = curSpots.length ? 'inline-block' : 'none';
   curSpots.forEach(function(spot) { grid.appendChild(buildCard(spot)); });
 }
 
-/* =================================================================
-   BUILD CARD
-   ================================================================= */
+function mapsUrl(spot) {
+  if (typeof spot.lat === 'number' && typeof spot.lng === 'number') {
+    return 'https://www.google.com/maps/dir/?api=1&destination=' + spot.lat + ',' + spot.lng;
+  }
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent((spot.name || '') + ' ' + (curDest || ''));
+}
+
 function buildCard(spot) {
-  var cfg   = TYPE[spot.type] || { label: spot.type, bar: 'gold', badge: '' };
+  var cfg = TYPE[spot.type] || { label: spot.type, bar: 'gold', badge: '' };
   var fzMin = spot.fahrzeit_min || 0;
-  var fz    = fzMin < 60
-    ? fzMin + ' Min.'
-    : Math.floor(fzMin / 60) + 'h' + (fzMin % 60 ? ' ' + (fzMin % 60) + 'min' : '');
+  var fz = fzMin < 60 ? fzMin + ' Min.' : Math.floor(fzMin / 60) + 'h' + (fzMin % 60 ? ' ' + (fzMin % 60) + 'min' : '');
 
   var card = document.createElement('div');
   card.className = 'spot-card';
   card.id = 'card-' + spot.id;
-
   card.innerHTML =
     '<div class="type-bar ' + cfg.bar + '"></div>' +
     '<div class="spot-body">' +
       '<span class="spot-badge ' + cfg.badge + '">' + esc(cfg.label) + '</span>' +
       (spot.country ? '<div class="spot-country">&#127760; ' + esc(spot.country) + '</div>' : '') +
-      '<div class="spot-name">'  + esc(spot.name)        + '</div>' +
-      '<div class="spot-desc">'  + esc(spot.description) + '</div>' +
+      '<div class="spot-name">' + esc(spot.name) + '</div>' +
+      '<div class="spot-desc">' + esc(spot.description) + '</div>' +
       (spot.besonderheit ? '<div class="spot-hl">&#10022; ' + esc(spot.besonderheit) + '</div>' : '') +
       (spot.tipp ? '<div class="spot-tip">&#128161; ' + esc(spot.tipp) + '</div>' : '') +
       '<div class="spot-meta">' +
-        '<span>&#128205; ' + (spot.distanz_km || '?') + ' km' + (spot.luftlinie ? ' Luftlinie' : '') + '</span>' +
-        '<span>&#128663; ca. ' + fz + '</span>' +
+        '<span>&#128205; ' + (spot.distanz_km != null ? spot.distanz_km + ' km' + (spot.luftlinie ? ' Luftlinie' : '') : '?') + '</span>' +
+        (fzMin ? '<span>&#128663; ca. ' + fz + '</span>' : '') +
         '<a class="spot-route" href="' + mapsUrl(spot) + '" target="_blank" rel="noopener">Route &rarr;</a>' +
       '</div>' +
     '</div>' +
-    '<div class="spot-actions" id="acts-' + spot.id + '">' +
-      buildActions(spot.id) +
-    '</div>';
-
+    '<div class="spot-actions" id="acts-' + spot.id + '">' + buildActions(spot.id) + '</div>';
   return card;
 }
 
 function buildActions(id) {
-  var tripId    = getTripId(curDest);
-  var inTrip    = tripId && isInTrip(tripId, id);
-  var isVisited = tripId && isVisitedInTrip(tripId, id);
-
+  var tripId = getTripId(curDest);
+  var inTrip = tripId && isInTrip(tripId, id);
+  var visited = tripId && isVisitedInTrip(tripId, id);
   return (tripId
     ? '<button type="button" class="btn-sm moss ' + (inTrip ? 'on' : '') + '" onclick="toggleInTrip(\'' + id + '\')">' +
         (inTrip ? '\u2713 Im Plan' : '+ Zum Plan') + '</button>' +
-      '<button type="button" class="btn-sm gold ' + (isVisited ? 'on' : '') + '" onclick="toggleVisited(\'' + id + '\')">' +
-        (isVisited ? '\u2713 Besucht' : 'Besucht?') + '</button>'
-    : ''
-  ) +
-  '<button type="button" class="btn-sm red" onclick="rejectSpot(\'' + id + '\')">&#10005; Ablehnen</button>';
+      '<button type="button" class="btn-sm gold ' + (visited ? 'on' : '') + '" onclick="toggleVisited(\'' + id + '\')">' +
+        (visited ? '\u2713 Besucht' : 'Besucht?') + '</button>'
+    : '') +
+    '<button type="button" class="btn-sm red" onclick="rejectSpot(\'' + id + '\')">&#10005; Ablehnen</button>';
 }
 
 /* =================================================================
-   REJECT
+   ABLEHNEN
    ================================================================= */
 function rejectSpot(id) {
   var spot = curSpots.find(function(s) { return s.id === id; });
   if (!spot) return;
-
   var blId = normDest(curDest) + ':' + spot.name.toLowerCase();
   if (!blacklist.find(function(b) { return b.id === blId; })) {
     blacklist.push({ id: blId, name: spot.name, dest: curDest });
     saveBL();
   }
-
   curSpots = curSpots.filter(function(s) { return s.id !== id; });
-
   var card = document.getElementById('card-' + id);
-  if (card) {
-    card.style.transition = 'opacity 0.22s, transform 0.22s';
-    card.style.opacity = '0'; card.style.transform = 'scale(0.95)';
-    setTimeout(function() { card.classList.add('dismissed'); }, 230);
-  }
-
-  updateBadges();
-  document.getElementById('btn-save-trip').style.display = curSpots.length > 0 ? 'inline-block' : 'none';
+  if (card) card.style.display = 'none';
+  document.getElementById('btn-save-trip').style.display = curSpots.length ? 'inline-block' : 'none';
 }
 
 function isBlacklisted(name, dest) {
@@ -907,12 +743,11 @@ function isBlacklisted(name, dest) {
 }
 
 /* =================================================================
-   SAVE TRIP
+   REISEN SPEICHERN
    ================================================================= */
 function saveCurrentTrip() {
   if (curSpots.length === 0) return;
   var existing = trips.find(function(t) { return normDest(t.name) === normDest(curDest); });
-
   if (existing) {
     curSpots.forEach(function(s) {
       if (!existing.spots.find(function(e) { return normDest(e.name) === normDest(s.name); })) {
@@ -921,77 +756,63 @@ function saveCurrentTrip() {
     });
     existing.date = dateStr();
   } else {
-    trips.push({
-      id: 'trip_' + Date.now(),
-      name: curDest,
-      quartier: curQuartier,
-      date: dateStr(),
-      spots: curSpots.map(spotToStore)
-    });
+    trips.push({ id: 'trip_' + Date.now(), name: curDest, quartier: curQuartier, date: dateStr(), spots: curSpots.map(spotToStore) });
   }
-
   saveTrips();
   refreshAllActions();
 
   var btn = document.getElementById('btn-save-trip');
-  var old = btn.textContent;
   btn.textContent = '\u2713 Gespeichert!';
   btn.classList.add('on');
-  setTimeout(function() { btn.textContent = old; btn.classList.remove('on'); }, 1800);
+  setTimeout(function() { btn.textContent = 'Reise speichern'; btn.classList.remove('on'); }, 1800);
 }
 
 function spotToStore(s) {
   return { id: s.id, name: s.name, type: s.type, country: s.country, distanz_km: s.distanz_km, visited: false };
 }
 
-/* =================================================================
-   TRIP SPOT ACTIONS
-   ================================================================= */
 function getTripId(dest) {
   var t = trips.find(function(t) { return normDest(t.name) === normDest(dest); });
   return t ? t.id : null;
 }
 
-function spotByName(tripId, spotId) {
+function storedSpot(tripId, spotId) {
   var trip = trips.find(function(t) { return t.id === tripId; });
-  var cur  = curSpots.find(function(s) { return s.id === spotId; });
+  var cur = curSpots.find(function(s) { return s.id === spotId; });
   if (!trip || !cur) return null;
-  return trip.spots.find(function(s) { return normDest(s.name) === normDest(cur.name); });
+  return trip.spots.find(function(s) { return normDest(s.name) === normDest(cur.name); }) || null;
 }
 
-function isInTrip(tripId, spotId) { return !!spotByName(tripId, spotId); }
-
-function isVisitedInTrip(tripId, spotId) {
-  var s = spotByName(tripId, spotId);
-  return s ? s.visited : false;
-}
+function isInTrip(tripId, spotId) { return !!storedSpot(tripId, spotId); }
+function isVisitedInTrip(tripId, spotId) { var s = storedSpot(tripId, spotId); return s ? s.visited : false; }
 
 function toggleInTrip(spotId) {
   var tripId = getTripId(curDest);
   if (!tripId) { saveCurrentTrip(); return; }
   var trip = trips.find(function(t) { return t.id === tripId; });
-  var cur  = curSpots.find(function(s) { return s.id === spotId; });
+  var cur = curSpots.find(function(s) { return s.id === spotId; });
   if (!trip || !cur) return;
   var idx = trip.spots.findIndex(function(s) { return normDest(s.name) === normDest(cur.name); });
   if (idx >= 0) trip.spots.splice(idx, 1);
   else trip.spots.push(spotToStore(cur));
-  saveTrips(); refreshAllActions();
+  saveTrips();
+  refreshAllActions();
 }
 
 function toggleVisited(spotId) {
   var tripId = getTripId(curDest);
   if (!tripId) return;
-  var s = spotByName(tripId, spotId);
+  var s = storedSpot(tripId, spotId);
   if (s) { s.visited = !s.visited; saveTrips(); refreshAllActions(); }
 }
 
 function refreshAllActions() {
+  var tripId = getTripId(curDest);
   curSpots.forEach(function(spot) {
     var el = document.getElementById('acts-' + spot.id);
     if (el) el.innerHTML = buildActions(spot.id);
     var card = document.getElementById('card-' + spot.id);
     if (card) {
-      var tripId = getTripId(curDest);
       var vis = tripId && isVisitedInTrip(tripId, spot.id);
       if (vis) card.classList.add('visited'); else card.classList.remove('visited');
     }
@@ -999,21 +820,20 @@ function refreshAllActions() {
 }
 
 /* =================================================================
-   RENDER TRIPS PAGE
+   MEINE REISEN
    ================================================================= */
 function renderTrips() {
   var list = document.getElementById('trips-list');
   list.innerHTML = '';
-
   if (trips.length === 0) {
     list.innerHTML = '<div class="trips-empty">Noch keine Reisen gespeichert.<br>Spots suchen &rarr; &bdquo;Reise speichern&ldquo;.</div>';
     return;
   }
-
   trips.forEach(function(trip) {
     var vis = trip.spots.filter(function(s) { return s.visited; }).length;
     var card = document.createElement('div');
-    card.className = 'trip-card'; card.id = 'trip-' + trip.id;
+    card.className = 'trip-card';
+    card.id = 'trip-' + trip.id;
 
     var spotsHtml = trip.spots.map(function(s) {
       var cfg = TYPE[s.type] || { label: s.type };
@@ -1021,22 +841,21 @@ function renderTrips() {
         '<span class="tsr-name">' + esc(s.name) + '</span>' +
         '<span class="tsr-type">' + esc(cfg.label) + '</span>' +
         (s.country ? '<span class="tsr-type">&#127760; ' + esc(s.country) + '</span>' : '') +
-        (s.distanz_km ? '<span style="font-size:0.68rem;color:var(--slate)">&#128205; ' + s.distanz_km + ' km</span>' : '') +
+        (s.distanz_km != null ? '<span style="font-size:0.68rem;color:var(--slate)">&#128205; ' + s.distanz_km + ' km</span>' : '') +
         (s.visited ? '<span class="tsr-vis">\u2713 besucht</span>' : '') +
-        '<button type="button" class="btn-sm ' + (s.visited ? 'moss on' : 'moss') + '" onclick="toggleTripVis(\'' + trip.id + '\',\'' + s.id + '\')">' +
+        '<button type="button" class="btn-sm moss ' + (s.visited ? 'on' : '') + '" onclick="toggleTripVis(\'' + trip.id + '\',\'' + s.id + '\')">' +
           (s.visited ? '\u2713' : 'Besucht?') + '</button>' +
         '<button type="button" class="btn-sm rust" onclick="removeTripSpot(\'' + trip.id + '\',\'' + s.id + '\')">&#10005;</button>' +
-        '</div>';
+      '</div>';
     }).join('');
 
     card.innerHTML =
       '<div class="trip-header" onclick="toggleTrip(\'' + trip.id + '\')">' +
         '<div>' +
           '<div class="trip-name">' + esc(trip.name) + '</div>' +
-          '<div class="trip-meta">' +
-            trip.spots.length + ' Spots' +
+          '<div class="trip-meta">' + trip.spots.length + ' Spots' +
             (vis ? ' &middot; ' + vis + ' besucht' : '') +
-            (trip.quartier ? ' &middot; ab ' + esc(trip.quartier) : '') +
+            (trip.quartier ? ' &middot; ' + esc(trip.quartier) : '') +
             (trip.date ? ' &middot; ' + trip.date : '') +
           '</div>' +
         '</div>' +
@@ -1046,7 +865,6 @@ function renderTrips() {
       '<div class="trip-footer">' +
         '<button type="button" class="btn-sm red" onclick="deleteTrip(\'' + trip.id + '\')">&#128465; Reise l&ouml;schen</button>' +
       '</div>';
-
     list.appendChild(card);
   });
 }
@@ -1061,29 +879,31 @@ function toggleTripVis(tripId, spotId) {
   if (!trip) return;
   var s = trip.spots.find(function(s) { return s.id === spotId; });
   if (s) s.visited = !s.visited;
-  saveTrips(); renderTrips();
+  saveTrips();
+  renderTrips();
 }
 
 function removeTripSpot(tripId, spotId) {
   var trip = trips.find(function(t) { return t.id === tripId; });
   if (!trip) return;
   trip.spots = trip.spots.filter(function(s) { return s.id !== spotId; });
-  saveTrips(); renderTrips();
+  saveTrips();
+  renderTrips();
 }
 
 function deleteTrip(id) {
   if (!confirm('Reise wirklich l\u00f6schen?')) return;
   trips = trips.filter(function(t) { return t.id !== id; });
-  saveTrips(); updateBadges(); renderTrips();
+  saveTrips();
+  renderTrips();
 }
 
 /* =================================================================
-   BLACKLIST PAGE
+   ABGELEHNT
    ================================================================= */
 function renderBL() {
   var list = document.getElementById('bl-list');
   list.innerHTML = '';
-
   if (blacklist.length === 0) {
     list.innerHTML = '<p style="font-size:0.85rem;color:var(--slate);font-style:italic">Keine abgelehnten Spots.</p>';
     document.getElementById('bl-clear-wrap').style.display = 'none';
@@ -1096,16 +916,15 @@ function renderBL() {
     if (!byDest[b.dest]) byDest[b.dest] = [];
     byDest[b.dest].push(b);
   });
-
   Object.keys(byDest).forEach(function(dest) {
     var h = document.createElement('div');
-    h.className = 'bl-group-hdr'; h.textContent = dest;
+    h.className = 'bl-group-hdr';
+    h.textContent = dest;
     list.appendChild(h);
     byDest[dest].forEach(function(b) {
       var item = document.createElement('div');
       item.className = 'bl-item';
-      item.innerHTML =
-        '<span class="bl-name">' + esc(b.name) + '</span>' +
+      item.innerHTML = '<span class="bl-name">' + esc(b.name) + '</span>' +
         '<button type="button" class="btn-sm" onclick="restoreBL(\'' + b.id + '\')">Wiederherstellen</button>';
       list.appendChild(item);
     });
@@ -1114,58 +933,42 @@ function renderBL() {
 
 function restoreBL(id) {
   blacklist = blacklist.filter(function(b) { return b.id !== id; });
-  saveBL(); updateBadges(); renderBL();
+  saveBL();
+  renderBL();
 }
 
 function clearBL() {
-  blacklist = []; saveBL(); updateBadges(); renderBL();
+  blacklist = [];
+  saveBL();
+  renderBL();
 }
 
 /* =================================================================
-   PERSIST
+   SPEICHERN / ANZEIGE
    ================================================================= */
 function saveTrips() { localStorage.setItem('fw_trips', JSON.stringify(trips)); updateBadges(); }
 function saveBL()    { localStorage.setItem('fw_blacklist', JSON.stringify(blacklist)); updateBadges(); }
 
 function updateBadges() {
   var tb = document.getElementById('bdg-trips');
-  if (trips.length > 0) { tb.textContent = trips.length; tb.style.display = 'inline'; } else tb.style.display = 'none';
+  tb.textContent = trips.length;
+  tb.style.display = trips.length ? 'inline-block' : 'none';
   var bb = document.getElementById('bdg-bl');
-  if (blacklist.length > 0) { bb.textContent = blacklist.length; bb.style.display = 'inline'; } else bb.style.display = 'none';
+  bb.textContent = blacklist.length;
+  bb.style.display = blacklist.length ? 'inline-block' : 'none';
 }
 
 /* =================================================================
-   ZUGANGSCODE (nur lokal im Browser gespeichert)
+   HILFSFUNKTIONEN
    ================================================================= */
-function getSecret() {
-  return localStorage.getItem('fw_secret') || '';
-}
-
-function saveSecret() {
-  var v = document.getElementById('inp-secret').value.trim();
-  if (!v) { showError('Bitte einen Zugangscode eingeben.'); return; }
-  localStorage.setItem('fw_secret', v);
-  document.getElementById('inp-secret').value = '';
-  showError('');
-  updateSecretStatus();
-}
-
-function updateSecretStatus() {
-  document.getElementById('secret-status').textContent =
-    getSecret() ? 'Zugangscode ist auf diesem Gerät gespeichert.' : 'Noch kein Zugangscode gespeichert.';
-}
-
-/* =================================================================
-   HELPERS
-   ================================================================= */
-function normDest(d) { return (d || '').toLowerCase().replace(/\s+/g,'').replace(/[^a-z0-9]/g,''); }
+function normDest(d) { return (d || '').toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9]/g, ''); }
 function dateStr() { return new Date().toLocaleDateString('de-AT'); }
 function esc(s) {
-  if (!s) return '';
-  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  if (s == null) return '';
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 }
 function showError(msg) {
-  document.getElementById('error-box').innerHTML = msg ? '<div class="error-box">' + msg + '</div>' : '';
+  document.getElementById('error-box').innerHTML = msg ? '<div class="error-box">' + esc(msg) + '</div>' : '';
 }
 
 document.addEventListener('keydown', function(e) {
